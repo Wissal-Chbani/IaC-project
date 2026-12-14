@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-credentials
+type: Opaque
+stringData:
+  # doit correspondre à db_password dans ansible/roles/postgresql/defaults/main.yml
+  DB_PASSWORD: "postgres"

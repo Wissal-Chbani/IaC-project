@@ -16,4 +16,9 @@ spec:
     spec:
       containers:
       - name: worker-container
-        image: europe-west3-docker.pkg.dev/iac-project-512312/voting-image/worker:1.0
+        image: europe-west3-docker.pkg.dev/iac-project-512312/voting-image/worker:2.0
+        envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: db-credentials

@@ -1,0 +1,13 @@
+# Service sans selector : Kubernetes ne cherche pas de pods,
+# il utilise l'EndpointSlice ci-dessous qui pointe vers la VM PostgreSQL.
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+spec:
+  type: ClusterIP
+  ports:
+    - name: postgres
+      protocol: TCP
+      port: 5432
+      targetPort: 5432

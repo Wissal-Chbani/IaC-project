@@ -14,9 +14,14 @@ spec:
     spec:
       containers:
       - name: result-container
-        image: europe-west3-docker.pkg.dev/iac-project-512312/voting-image/result:1.0
+        image: europe-west3-docker.pkg.dev/iac-project-512312/voting-image/result:2.0
         ports:
           - containerPort: 4000
+        envFrom:
+          - configMapRef:
+              name: app-config
+          - secretRef:
+              name: db-credentials
         livenessProbe:
           httpGet:
             path: /
