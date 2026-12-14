@@ -1,0 +1,67 @@
+- name: Install PostgreSQL and its Python dependency
+  ansible.builtin.apt:
+    name:
+      - postgresql
+      - python3-psycopg2
+    state: present
+    update_cache: true
+
+- name: Start PostgreSQL service
+  ansible.builtin.systemd:
+    name: postgresql.service
+    state: started
+    enabled: true
+
+- name: Create voting database
+  become_user: postgres
+  community.postgresql.postgresql_db:
+    name: "{{ db_name }}"
+    state: present
+
+- name: Create database user
+  become_user: postgres
+  community.postgresql.postgresql_user:
+    name: "{{ db_user }}"
+    password: "{{ db_password }}"
+    state: present
+
+- name: Grant database privileges to db_user
+  become_user: postgres
+  community.postgresql.postgresql_privs:
+    login_db: "{{ db_name }}"
+    roles: "{{ db_user }}"
+    type: database
+    privs: ALL
+    state: present
+
+- name: Grant public schema privileges to db_user
+  become_user: postgres
+  community.postgresql.postgresql_privs:
+    login_db: "{{ db_name }}"
+    roles: "{{ db_user }}"
+    type: schema
+    objs: public
+    privs: ALL
+    state: present
+
+- name: Allow remote database connections
+  become_user: postgres
+  community.postgresql.postgresql_pg_hba:
+    dest: "{{ db_hba_file }}"
+    contype: host
+    databases: "{{ db_name }}"
+    users: "{{ db_user }}"
+    address: all
+    method: md5
+    state: present
+
+- name: Configure PostgreSQL listening interfaces
+  become_user: postgres
+  community.postgresql.postgresql_alter_system:
+    param: listen_addresses
+    value: "{{ db_listen_addresses }}"
+
+- name: Restart PostgreSQL
+  ansible.builtin.systemd:
+    name: postgresql.service
+    state: restarted

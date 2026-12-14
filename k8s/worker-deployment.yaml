@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-deployment
+  labels:
+    workerapp: worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      workerapp: worker
+  template:
+    metadata:
+      labels:
+        workerapp: worker
+    spec:
+      containers:
+      - name: worker-container
+        image: europe-west3-docker.pkg.dev/iac-project-512312/voting-image/worker:1.0

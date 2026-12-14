@@ -1,0 +1,5 @@
+db_name: voting_db
+db_user: db_user
+db_password: postgres
+db_hba_file: /etc/postgresql/17/main/pg_hba.conf
+db_listen_addresses: "0.0.0.0"
