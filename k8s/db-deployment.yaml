@@ -19,7 +19,9 @@ spec:
             - sh
             - -c
             - |
-              git clone https://gitlab.imt-atlantique.fr/login-nuage/healthchecks.git /healthchecks &&
+              if [ ! -f /healthchecks/postgres.sh ]; then
+                git clone https://gitlab.imt-atlantique.fr/login-nuage/healthchecks.git /healthchecks || exit 1
+              fi
               chmod +x /healthchecks/postgres.sh
           volumeMounts:
             - mountPath: /healthchecks
@@ -41,10 +43,16 @@ spec:
           volumeMounts:
             - name: shared-volume
               mountPath: /healthchecks
+            - name: db-disk-storage
+              mountPath: /var/lib/postgresql/data
+              subPath: data
 
       volumes:
         - name: shared-volume
           emptyDir: {}
+        - name: db-disk-storage
+          persistentVolumeClaim:
+            claimName: db-data
           
 
   
