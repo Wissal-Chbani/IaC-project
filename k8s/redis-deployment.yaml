@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  labels:
+    app: redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      initContainers:
+        - name: init-cphealthchecks-container
+          image: alpine/git:latest
+          command:
+            - sh
+            - -c
+            - |
+              git clone https://gitlab.imt-atlantique.fr/login-nuage/healthchecks.git /healthchecks &&
+              chmod +x /healthchecks/redis.sh
+          volumeMounts:
+            - name: shared-volume
+              mountPath: /healthchecks
+      containers:
+        - name: redis
+          image: redis:alpine
+          ports:
+            - containerPort: 6379
+
+          livenessProbe:
+            exec:
+              command:
+                - /healthchecks/redis.sh
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          readinessProbe:
+            exec:
+              command:
+                - redis-cli
+                - ping
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          volumeMounts:
+            - name: shared-volume
+              mountPath: /healthchecks
+      volumes:
+        - name: shared-volume
+          emptyDir: {}

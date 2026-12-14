@@ -1,0 +1,35 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: generate-votes-job
+  labels:
+    app: seed
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: generate-votes
+    spec:
+      restartPolicy: Never
+      initContainers:
+        # attend que le service vote réponde avant de lancer le benchmark
+        - name: wait-for-vote
+          image: busybox:1.36
+          envFrom:
+            - configMapRef:
+                name: app-config
+          command:
+            - sh
+            - -c
+            - |
+              until wget -q -O /dev/null "$VOTE_URL"; do
+                echo "waiting for $VOTE_URL"; sleep 3
+              done
+      containers:
+        - name: generate-votes
+          image: europe-west3-docker.pkg.dev/iac-project-512312/voting-image/seed:1.1
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: app-config

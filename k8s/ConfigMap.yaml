@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  labels:
+    app: voting
+data:
+  OPTION_A: "Cats"
+  OPTION_B: "Dogs"
+  PORT: "4000"
+  VOTE_URL: "http://vote-service/"
