@@ -65,3 +65,25 @@
   ansible.builtin.systemd:
     name: postgresql.service
     state: restarted
+
+# tuning
+
+- name: Set vm.vfs_cache_pressure to 90 (immediate + persistent)
+  ansible.posix.sysctl:
+    name: vm.vfs_cache_pressure
+    value: "90"
+    sysctl_set: true
+    state: present
+    reload: true
+
+- name: Set shared_buffers from RAM (25%, or 15% if less than 1 GB)
+  become_user: postgres
+  community.postgresql.postgresql_alter_system:
+    name: shared_buffers
+    value: "{{ (ansible_memtotal_mb * (0.15 if ansible_memtotal_mb < 1024 else 0.25)) | int }}MB"
+
+
+- name: Restart PostgreSQL
+  ansible.builtin.systemd:
+    name: postgresql.service
+    state: restarted

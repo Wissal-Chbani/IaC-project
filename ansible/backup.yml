@@ -1,0 +1,17 @@
+- name: Backup PostgreSQL database
+  hosts: database
+  become: true
+
+  tasks:
+    - name: Dump voting_db on the server
+      become_user: postgres
+      community.postgresql.postgresql_db:
+        name: voting_db
+        state: dump
+        target: /tmp/voting_db.sql
+
+    - name: Bring the dump back to the local computer
+      ansible.builtin.fetch:
+        src: /tmp/voting_db.sql
+        dest: ./backups/voting_db.sql
+        flat: true
