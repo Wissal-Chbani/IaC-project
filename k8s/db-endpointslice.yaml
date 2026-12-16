@@ -11,4 +11,4 @@ ports:
     port: 5432
 endpoints:
   - addresses:
-      - "34.141.93.103"
+      - "34.179.218.10"
