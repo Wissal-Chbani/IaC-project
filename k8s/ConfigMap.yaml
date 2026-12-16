@@ -5,7 +5,6 @@ metadata:
   labels:
     app: voting
 data:
-  PORT: "4000"
   VOTE_URL: "http://vote-service/"
   DB_HOST: "db"
   DB_USER: "db_user"
