@@ -3,10 +3,9 @@ kind: Service
 metadata:
   name: vote-service
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     frontend: vote
   ports:
     - port: 80
       targetPort: 5000
-      nodePort: 30000

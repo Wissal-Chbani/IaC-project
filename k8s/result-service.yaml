@@ -3,11 +3,9 @@ kind: Service
 metadata:
   name: result-service
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     resultapp: result
   ports:
-    - protocol: TCP
-      port: 4000
+    - port: 4000
       targetPort: 4000
-      nodePort: 30001

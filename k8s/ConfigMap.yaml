@@ -5,7 +5,4 @@ metadata:
   labels:
     app: voting
 data:
-  OPTION_A: "Cats"
-  OPTION_B: "Dogs"
-  PORT: "4000"
   VOTE_URL: "http://vote-service/"
