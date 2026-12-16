@@ -18,7 +18,7 @@ services:
         POSTGRES_PASSWORD: postgres
         POSTGRES_DB: postgres
       healthcheck:
-        test: ["CMD","/healthchecks/postgres.sh"]
+        test: ["CMD-SHELL", "tr -d '\\r' < /healthchecks/postgres.sh | bash"]
         interval: 30s
         timeout: 10s
         retries: 3
