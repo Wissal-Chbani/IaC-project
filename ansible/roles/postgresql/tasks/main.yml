@@ -79,7 +79,7 @@
 - name: Set shared_buffers from RAM (25%, or 15% if less than 1 GB)
   become_user: postgres
   community.postgresql.postgresql_alter_system:
-    name: shared_buffers
+    param: shared_buffers
     value: "{{ (ansible_memtotal_mb * (0.15 if ansible_memtotal_mb < 1024 else 0.25)) | int }}MB"
 
 
