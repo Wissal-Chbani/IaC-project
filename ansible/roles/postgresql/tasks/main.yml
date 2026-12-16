@@ -71,6 +71,7 @@
     sysctl_set: true
     state: present
     reload: true
+    sysctl_file: /etc/sysctl.d/99-postgresql.conf
 
 - name: Set shared_buffers from RAM (25%, or 15% if less than 1 GB)
   become_user: postgres
