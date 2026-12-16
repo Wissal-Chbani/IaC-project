@@ -21,6 +21,10 @@ kubectl get nodes --request-timeout=10s
 ```
 
 ```bash
+kubectl delete job generate-votes-job
+```
+
+```bash
 kubectl apply -f k8s/
 ```
 
