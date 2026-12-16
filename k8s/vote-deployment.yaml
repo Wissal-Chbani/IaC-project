@@ -10,7 +10,7 @@ spec:
     spec:
       containers:
         - name: vote-container
-          image: iac-project-vote:latest
+          image: europe-west3-docker.pkg.dev/iac-project-512312/voting-image/vote:1.0
           imagePullPolicy: Never
           livenessProbe:
             httpGet:
