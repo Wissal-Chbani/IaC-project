@@ -61,10 +61,6 @@
     param: listen_addresses
     value: "{{ db_listen_addresses }}"
 
-- name: Restart PostgreSQL
-  ansible.builtin.systemd:
-    name: postgresql.service
-    state: restarted
 
 # tuning
 
