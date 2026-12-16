@@ -7,7 +7,6 @@ Application de vote répartie en plusieurs conteneurs et déployée avec Docker 
 - [Architecture](#architecture)
 - [Services](#services)
 - [Réseaux et volume](#réseaux-et-volume)
-- [Prérequis](#prérequis)
 - [Déploiement](#déploiement)
 - [Bonus réalisés](#bonus-réalisés)
 
@@ -63,7 +62,7 @@ Le volume `db-data` est monté sur `/var/lib/postgresql/data`. Les votes sont do
 1. Récupérer le projet :
 
    ```bash
-   git clone -b docker https://github.com/Wissal-Chbani/IaC-project.git
+   git clone -b docker_branch https://github.com/Wissal-Chbani/IaC-project.git
    cd IaC-project
    ```
 
